@@ -30,7 +30,7 @@ export default function AboutPage() {
         visual={
           <RevealFrame>
             <div className="shield relative aspect-[400/440]">
-              {photo ? <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" /> : <NeighbourhoodArt className="size-full" />}
+              {photo ? <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" style={{ objectPosition: photo.position ?? "center" }} /> : <NeighbourhoodArt className="size-full" />}
             </div>
           </RevealFrame>
         }

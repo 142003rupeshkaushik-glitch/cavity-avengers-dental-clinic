@@ -6,12 +6,22 @@ Every visual on the site is listed here with its source and licence.
 
 Both licences allow free commercial use and modification without attribution. They don't allow reselling unaltered copies or implying that the people shown endorse the business. Downloaded 10 December 2026, resized to max. 1600px and converted to WebP.
 
+## Photographs supplied by the site owner (December 2026)
+
+| File | What was done | Licence / permission | Used in | Alt text |
+|---|---|---|---|---|
+| `public/images/clinic/dr-ajit-singh.webp` | Cut from Dr. Ajit Singh's profile card (about 170×190 px), AI-upscaled ×4 (EDSR), cropped 4:5, white backdrop replaced with a brand gradient | Supplied by the site owner for the clinic. **Ask the clinic for the original, higher-resolution portrait.** | Homepage doctor section, `/our-doctor/` | "Dr. Ajit Singh, dentist at Cavity Avengers Dental Clinic" |
+| `public/images/clinic/dr-ajit-singh-treating-patient.webp` | Map pin overlay, logo and sign removed (crop and inpainting), upscaled ×2, tone and sharpness adjusted | Supplied by the site owner. It appears to come from Google Maps photos, so **confirm the clinic took it or has permission**. It is not labelled as the clinic interior. | Homepage About section, About page hero | "Dr. Ajit Singh and an assistant treating a patient in the dental chair" |
+| `public/images/hero/patient-dental-treatment.webp` | Blurred bottom band cropped off, upscaled ×2, tone and sharpness adjusted | Supplied by the site owner. Looks like a stock photo, so **confirm its licence** (for example a paid Freepik licence or the original source). | Homepage hero (LCP image) | "Smiling patient having her teeth treated by a dentist" |
+
+`about-consultation.webp` (previously the hero) is no longer used.
+
 ## Stock photographs
 
 | File | Source | Original URL | Licence | Used in | Alt text |
 |---|---|---|---|---|---|
-| `public/images/stock/hero-dentist-patient.webp` | Pexels photo 3845810 | https://www.pexels.com/photo/3845810/ | Pexels License | Home About section | Dentist chatting with a smiling patient in the dental chair |
-| `public/images/stock/about-consultation.webp` | Pexels photo 3845757 | https://www.pexels.com/photo/3845757/ | Pexels License | Homepage hero (LCP image) | Dentist laughing with a patient while explaining a treatment |
+| `public/images/stock/hero-dentist-patient.webp` | Pexels photo 3845810 | https://www.pexels.com/photo/3845810/ | Pexels License | Fallback for the homepage About section | Dentist chatting with a smiling patient in the dental chair |
+| `public/images/stock/about-consultation.webp` | Pexels photo 3845757 | https://www.pexels.com/photo/3845757/ | Pexels License | Spare (was the homepage hero) | Dentist laughing with a patient while explaining a treatment |
 | `public/images/stock/dental-checkup.webp` | Pexels photo 3845653 | https://www.pexels.com/photo/3845653/ | Pexels License | Treatment: dental-checkup | Dentist examining a smiling patient who holds a hand mirror |
 | `public/images/stock/teeth-cleaning.webp` | Pexels photo 6627528 | https://www.pexels.com/photo/6627528/ | Pexels License | Treatment: teeth-cleaning | Dentist examining a patient’s teeth with a mirror and probe |
 | `public/images/stock/tooth-fillings.webp` | Pexels photo 6529110 | https://www.pexels.com/photo/6529110/ | Pexels License | Treatment: tooth-fillings | Dental curing light being used on a patient’s teeth |

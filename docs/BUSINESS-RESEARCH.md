@@ -55,3 +55,12 @@ Source URLs (not reachable from the build environment, known from search results
 - Justdial: https://www.justdial.com/Delhi/Cavity-Avengers-Dental-Clinic-Near-Sanjeevani-Public-School-Near-Peepal-Chowkh-Uttam-Nagar/011PXX11-XX11-171004182102-T6E5_BZDET/reviews
 - Mappls: https://www.mappls.com/place-cavity+avengers+dental+clinic-pipal+wala+road-block+f2-mohan+garden-new+delhi-delhi-110059-2947W1
 - WorldOrgs: https://in.worldorgs.com/catalog/new-delhi/museum/cavity-avengers-dental-clinic
+
+## Doctor profile (supplied December 2026)
+
+Dr. Ajit Singh, BDS (PGIMS, Rohtak), MDS in Periodontology and Implantology (SGT University), periodontal surgeon and oral implantologist. Source: his profile card, supplied by the site owner. The text was lightly edited for grammar. Two items were left out or softened because they could not be stated clearly or checked:
+
+- "First dentist who incorporated endomotor, RVG and dental loupes in Uttam Nagar region": an unverifiable superlative. The site says he uses this equipment.
+- "Honoured as the youngest US for paper presentation…": the wording is unclear, so the site says he was honoured for a paper presentation. Restore "youngest …" if the clinic confirms the exact title.
+
+Registration number and years of experience were not supplied.

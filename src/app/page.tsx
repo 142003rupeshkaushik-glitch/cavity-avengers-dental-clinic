@@ -106,7 +106,7 @@ export default function HomePage() {
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover"
-                style={{ objectPosition: "28% center" }}
+                style={{ objectPosition: aboutPhoto?.position ?? "28% center" }}
               />
             </div>
           </RevealFrame>
@@ -173,7 +173,7 @@ export default function HomePage() {
       {/* G — Doctor (only when confirmed) */}
       {business.doctor ? (
         <section aria-label="Meet the dentist" className="section-y bg-white">
-          <div className="container-x"><DoctorProfile doctor={business.doctor} /></div>
+          <div className="container-x"><DoctorProfile doctor={business.doctor} compact /></div>
         </section>
       ) : showDrafts ? (
         <section className="container-x pb-10"><DraftBanner>Doctor section: hidden until the clinic supplies the dentist’s name, qualifications, registration and photo.</DraftBanner></section>

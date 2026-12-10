@@ -16,10 +16,14 @@ export type OpeningHours = {
 export type Doctor = {
   name: string;
   qualifications: string;
-  registration: string; // e.g. "Delhi Dental Council Reg. No. …"
-  experience: string;
+  /** Role shown under the name, e.g. "Periodontal Surgeon & Oral Implantologist". */
+  role?: string;
+  registration: string | null; // e.g. "Delhi Dental Council Reg. No. …"
+  experience: string | null;
   specialisations: string[];
   bio: string[];
+  memberships?: string[];
+  achievements?: string[];
   photo: string | null; // path under /public
 };
 
@@ -68,7 +72,29 @@ export const business = {
   googleRating: null as { rating: number; count: number; checkedOn: string } | null,
   /** Only verified, clinic-owned profiles. */
   social: [] as SocialLink[],
-  doctor: null as Doctor | null,
+  /** Supplied by the site owner from the doctor's profile card (December 2026). */
+  doctor: {
+    name: "Dr. Ajit Singh",
+    qualifications: "BDS, MDS (Periodontology and Implantology)",
+    role: "Periodontal Surgeon & Oral Implantologist",
+    registration: null,
+    experience: null,
+    specialisations: ["Gum (periodontal) treatment", "Dental implants", "Periodontal surgery"],
+    bio: [
+      "Dr. Ajit Singh is a periodontal surgeon and oral implantologist: a specialist in the health of the gums and bone that support your teeth, and in replacing missing teeth with dental implants.",
+      "He completed his BDS at PGIMS, Rohtak, and his Master of Dental Surgery (MDS) in the Department of Periodontology and Implantology at SGT University, where he has also served. He has worked as a dental surgeon at Delhi Cantonment Hospital.",
+      "In his practice he uses an endomotor for root canal treatment, RVG digital X-rays and dental loupes for magnified, precise work.",
+    ],
+    memberships: ["International member of the WCOI", "Member of the IDA", "Member of the ISP"],
+    achievements: [
+      "Author of the book Dental Implant Design.",
+      "Second place, Health Care Innovation Award at the Innovation Exhibit of the Oral Health Invention Conclave 2023.",
+      "Honoured for a paper presentation during his internship at the World Congress for Oral Implantology & AAID Global Conference 2016, co-organised with the ICOI South-East Asia conference.",
+      "First place in a two-nation competition during his internship.",
+      "Has presented papers and posters at national and international conferences.",
+    ],
+    photo: "/images/clinic/dr-ajit-singh.webp",
+  } as Doctor | null,
   foundedYear: null as number | null,
 } as const;
 
