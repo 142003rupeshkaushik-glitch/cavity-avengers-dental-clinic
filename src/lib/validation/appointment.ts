@@ -9,7 +9,6 @@ export const TIME_SLOTS = [
 ] as const;
 
 export const GENERAL_OPTIONS = [
-  { value: "general-checkup", label: "General check-up / consultation" },
   { value: "toothache", label: "Toothache or dental problem" },
   { value: "not-sure", label: "Not sure yet" },
 ] as const;

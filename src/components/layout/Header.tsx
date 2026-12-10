@@ -11,13 +11,14 @@ import { business, links } from "@/config/business";
 import { buttonClasses } from "@/components/ui/Button";
 
 type TreatmentLink = { name: string; slug: string };
+type TreatmentGroup = { id: string; name: string; items: TreatmentLink[] };
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(href) || `${pathname}/` === href;
 }
 
-export function Header({ treatments }: { treatments: TreatmentLink[] }) {
+export function Header({ groups }: { groups: TreatmentGroup[] }) {
   const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -128,23 +129,30 @@ export function Header({ treatments }: { treatments: TreatmentLink[] }) {
                           animate={{ opacity: 1, y: 0 }}
                           exit={{ opacity: 0, y: 8 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-3"
+                          className="absolute left-1/2 top-full w-[min(56rem,calc(100vw-4rem))] -translate-x-1/2 pt-3"
                         >
-                          <div className="rounded-[var(--radius-panel)] bg-white p-3 shadow-[0_24px_60px_-20px_rgba(37,43,45,0.35)]">
-                            {treatments.length > 0 ? (
-                              <ul>
-                                {treatments.map((t) => (
-                                  <li key={t.slug}>
-                                    <Link href={`/treatments/${t.slug}/`} className="block rounded-xl px-4 py-2.5 text-[0.95rem] hover:bg-pale-cyan">
-                                      {t.name}
-                                    </Link>
-                                  </li>
+                          <div className="rounded-[var(--radius-panel)] bg-white p-6 shadow-[0_24px_60px_-20px_rgba(37,43,45,0.35)]">
+                            {groups.length > 0 ? (
+                              <div className="grid grid-cols-3 gap-x-6 gap-y-5">
+                                {groups.map((g) => (
+                                  <div key={g.id}>
+                                    <p className="px-3 pb-1 text-[0.8rem] font-semibold text-muted">{g.name}</p>
+                                    <ul>
+                                      {g.items.map((t) => (
+                                        <li key={t.slug}>
+                                          <Link href={`/treatments/${t.slug}/`} className="block rounded-xl px-3 py-2 text-[0.95rem] hover:bg-pale-cyan">
+                                            {t.name}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
                                 ))}
-                              </ul>
+                              </div>
                             ) : (
                               <p className="px-4 py-3 t-small text-muted">Our treatment list is being finalised with the clinic.</p>
                             )}
-                            <Link href="/treatments/" className="mt-1 block rounded-xl bg-ivory px-4 py-2.5 text-[0.95rem] font-semibold hover:bg-ivory-deep">
+                            <Link href="/treatments/" className="mt-4 block rounded-xl bg-ivory px-4 py-3 text-[0.95rem] font-semibold hover:bg-ivory-deep">
                               All treatments
                             </Link>
                           </div>
@@ -216,16 +224,23 @@ export function Header({ treatments }: { treatments: TreatmentLink[] }) {
                     >
                       {item.label}
                     </Link>
-                    {item.href === "/treatments/" && treatments.length > 0 && (
-                      <ul className="-mt-1 grid grid-cols-2 gap-x-4 gap-y-1 pb-4">
-                        {treatments.map((t) => (
-                          <li key={t.slug}>
-                            <Link href={`/treatments/${t.slug}/`} className="block py-1.5 text-[0.95rem] text-charcoal-soft">
-                              {t.name}
-                            </Link>
-                          </li>
+                    {item.href === "/treatments/" && groups.length > 0 && (
+                      <div className="grid gap-4 pb-5">
+                        {groups.map((g) => (
+                          <div key={g.id}>
+                            <p className="text-[0.8rem] font-semibold text-muted">{g.name}</p>
+                            <ul className="mt-1 grid grid-cols-2 gap-x-4">
+                              {g.items.map((t) => (
+                                <li key={t.slug}>
+                                  <Link href={`/treatments/${t.slug}/`} className="block py-1.5 text-[0.95rem] text-charcoal-soft">
+                                    {t.name}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
                         ))}
-                      </ul>
+                      </div>
                     )}
                   </motion.li>
                 ))}

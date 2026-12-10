@@ -9,7 +9,7 @@ Every page has a unique `<title>`, meta description, a single H1, a canonical UR
 | `/` | Dentist in Mohan Garden, Uttam Nagar | Yes |
 | `/about/` | Dental clinic in Mohan Garden | Yes |
 | `/treatments/` | Dental treatments in Uttam Nagar | Yes |
-| `/treatments/<slug>/` | e.g. "Root Canal Treatment in Uttam Nagar" | **Only when `published`.** Drafts return 404 in production |
+| `/treatments/<slug>/` (16 pages) | e.g. "Root Canal Treatment in Uttam Nagar" | Yes, all 16 are published. Drafts return 404 |
 | `/our-doctor/` | Dentist profile | `noindex` until the doctor is confirmed |
 | `/gallery/` | Clinic gallery | `noindex` until photos exist |
 | `/patient-reviews/` | Patient reviews | Yes |

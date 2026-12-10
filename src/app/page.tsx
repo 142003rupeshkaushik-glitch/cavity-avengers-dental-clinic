@@ -1,11 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
-import { HeroCrest } from "@/components/brand/HeroCrest";
+import { HeroVisual } from "@/components/sections/HeroVisual";
 import { ButtonLink } from "@/components/ui/Button";
 import { RevealFrame } from "@/components/ui/Reveal";
 import { DraftBanner } from "@/components/ui/DraftBanner";
-import { NeighbourhoodArt } from "@/components/illustrations/NeighbourhoodArt";
 import { TreatmentsGrid } from "@/components/treatments/TreatmentsGrid";
 import { EnquirySteps } from "@/components/sections/EnquirySteps";
 import { ReviewsPanel } from "@/components/sections/ReviewsPanel";
@@ -15,7 +14,7 @@ import { LocationSection } from "@/components/sections/LocationSection";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { business, links } from "@/config/business";
 import { clinicPhotos, featurePhotos } from "@/config/gallery";
-import { visibleTreatments } from "@/config/treatments";
+import { featuredTreatments, treatmentsByCategory, visibleTreatments } from "@/config/treatments";
 import { showDrafts } from "@/config/site";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -28,7 +27,8 @@ export const metadata = buildMetadata({
 });
 
 export default function HomePage() {
-  const items = visibleTreatments();
+  const items = featuredTreatments();
+  const total = visibleTreatments().length;
   const aboutPhoto = featurePhotos.about;
 
   return (
@@ -55,7 +55,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative lg:col-span-5">
-            <HeroCrest className="mx-auto w-full max-w-[26rem] lg:max-w-none" />
+            <HeroVisual />
           </div>
         </div>
       </section>
@@ -99,12 +99,15 @@ export default function HomePage() {
       <section aria-labelledby="about-title" className="section-y">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <RevealFrame className="order-2 lg:order-1 lg:col-span-5">
-            <div className="shield relative aspect-[400/440]">
-              {aboutPhoto ? (
-                <Image src={aboutPhoto.src} alt={aboutPhoto.alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
-              ) : (
-                <NeighbourhoodArt className="size-full" />
-              )}
+            <div className="shield relative aspect-[400/440] bg-pale-cyan">
+              <Image
+                src={aboutPhoto?.src ?? "/images/stock/hero-dentist-patient.webp"}
+                alt={aboutPhoto?.alt ?? "Dentist chatting with a smiling patient in the dental chair"}
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+                style={{ objectPosition: "28% center" }}
+              />
             </div>
           </RevealFrame>
           <div className="order-1 lg:order-2 lg:col-span-7">
@@ -131,15 +134,26 @@ export default function HomePage() {
             <div>
               <h2 id="treatments-title" className="t-h2">Treatments</h2>
               <p className="t-lead mt-4 measure text-charcoal-soft">
-                Plain-language guides to common dental treatments, so you know what to expect before you come in.
+                From routine check-ups to implants and braces: plain-language guides to {total} treatments, so you know what to expect before you come in.
               </p>
             </div>
-            {items.length > 0 && <ButtonLink href="/treatments/" variant="outline">See all treatments</ButtonLink>}
+            {items.length > 0 && <ButtonLink href="/treatments/" variant="outline">See all {total} treatments</ButtonLink>}
           </div>
           {showDrafts && items.some((t) => t.status === "draft") && (
             <div className="mb-6"><DraftBanner>Treatments marked “Draft” are hidden on the live site until the clinic confirms it offers them.</DraftBanner></div>
           )}
-          <TreatmentsGrid items={items.slice(0, 7)} />
+          <TreatmentsGrid items={items} />
+          <nav aria-label="Treatment categories" className="mt-10">
+            <ul className="flex flex-wrap gap-2">
+              {treatmentsByCategory().map((c) => (
+                <li key={c.id}>
+                  <Link href={`/treatments/#${c.id}`} className="inline-flex min-h-11 items-center rounded-full bg-white px-4 text-[0.95rem] font-medium transition-colors hover:bg-charcoal hover:text-ivory">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </section>
 

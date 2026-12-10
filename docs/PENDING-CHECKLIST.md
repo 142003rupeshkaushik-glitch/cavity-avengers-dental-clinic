@@ -4,7 +4,8 @@ Each item says where the change goes. Most are a single edit in `src/config/`.
 
 ## Business information (from the clinic)
 
-- [ ] Confirm the treatments offered → set `status: "published"` per treatment in `src/config/treatments.ts`. The pages, navigation, footer, form options, sitemap and Service schema update automatically.
+- [ ] **Confirm the 16 published treatments with the clinic.** For any it does not offer, set `status: "draft"` in `src/config/treatments.ts`; the page, menu entries, form option, sitemap entry and Service schema disappear automatically.
+- [ ] Replace the representative stock photos with the clinic's own photographs where possible (`image` per treatment, `HeroVisual.tsx`, homepage About section).
 - [ ] Doctor details and photo → `business.doctor` in `src/config/business.ts`, photo in `public/images/doctor/`.
 - [ ] Opening hours → `business.openingHours` (this also adds `openingHoursSpecification` to the schema).
 - [ ] Google Business Profile link → `business.googleMapsUrl` (powers the map, the "Open in Google Maps" link and the review links).

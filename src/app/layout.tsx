@@ -8,7 +8,7 @@ import { MotionProvider } from "@/components/layout/MotionProvider";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { business } from "@/config/business";
 import { siteUrl } from "@/config/site";
-import { visibleTreatments } from "@/config/treatments";
+import { featuredTreatments, treatmentsByCategory } from "@/config/treatments";
 import { clinicSchema, websiteSchema } from "@/lib/seo/schema";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
@@ -35,16 +35,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const nav = visibleTreatments().map(({ name, slug }) => ({ name, slug }));
+  const nav = treatmentsByCategory().map((g) => ({ id: g.id, name: g.name, items: g.items.map(({ name, slug }) => ({ name, slug })) }));
+  const footerTreatments = featuredTreatments().map(({ name, slug }) => ({ name, slug }));
   return (
     <html lang="en-IN" className={`${outfit.variable} ${dmSans.variable}`}>
       <body className="min-h-dvh overflow-x-clip">
         <MotionProvider>
-          <Header treatments={nav} />
+          <Header groups={nav} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <Footer treatments={nav} />
+          <Footer treatments={footerTreatments} />
           <WhatsAppButton />
         </MotionProvider>
         <JsonLd data={[clinicSchema(), websiteSchema()]} />

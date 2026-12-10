@@ -21,7 +21,8 @@ Research date: 10 December 2026. Method: web search plus the lead-research brief
 | Opening hours | One Justdial snippet says "Open 24 Hrs". | Implausible for a dental clinic and unconfirmed. The site says "call to confirm timings". |
 | Years in practice | Justdial: "12 Years in Healthcare". | Single directory source. |
 | Doctor | A patient review snippet mentions "Dr. Ajit" performing a root canal. | No full name, qualifications or registration. Nothing published. |
-| Root canal treatment | Same review snippet. | Patient anecdote, not a service confirmation. Page kept as a draft. |
+| Root canal treatment | Same review snippet. | Patient anecdote, not a service confirmation. |
+| Treatment list (16 pages) | None of the treatments are confirmed by the clinic. | **Published at the site owner's request** as treatments a general dental clinic typically offers. Every treatment page and the treatments index ask patients to confirm availability. Set any treatment the clinic doesn't offer to `status: "draft"`. |
 | Block letter | One directory (WorldOrgs) lists "F-2/28, Pipal Wala Rd, Block L". | Conflicts with the brief and Mappls (Block F). Block F is used. |
 | "ISO certified" | One directory entry, with a different (Kiran Garden Road) address. | Likely a different/outdated entry. Not used. |
 | Coordinates | 28.627324, 77.039223 (Mappls) | Not cross-checked with Google; kept in config only, not in structured data. |
@@ -34,7 +35,7 @@ Research date: 10 December 2026. Method: web search plus the lead-research brief
 - [ ] Opening hours for each day, including Sunday and holidays.
 - [ ] Clinic email address for enquiry notifications (and whether to show it publicly).
 - [ ] Doctor(s): full name, qualifications, Dental Council registration no., experience, areas of interest, short bio, photograph and publication consent.
-- [ ] Which treatments the clinic actually offers (see the list in `src/config/treatments.ts`), plus any not listed.
+- [ ] Which of the 16 published treatments the clinic actually offers (unpublish the rest in `src/config/treatments.ts`), plus any not listed.
 - [ ] Approval of the general treatment copy on each confirmed treatment page.
 - [ ] Official Instagram / Facebook / YouTube profiles, if any.
 - [ ] Clinic photographs (exterior, reception, waiting area, treatment room; team only with consent) and written permission to use them.

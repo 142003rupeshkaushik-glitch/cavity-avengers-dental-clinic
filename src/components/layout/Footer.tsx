@@ -39,7 +39,7 @@ export function Footer({ treatments }: { treatments: { name: string; slug: strin
         <div className="md:col-span-4">
           {treatments.length > 0 && (
             <div className="mb-10">
-              <h2 className="font-display text-lg font-semibold">Treatments</h2>
+              <h2 className="font-display text-lg font-semibold">Popular treatments</h2>
               <ul className="mt-4 grid grid-cols-2 gap-2">
                 {treatments.map((t) => (
                   <li key={t.slug}>
@@ -47,6 +47,7 @@ export function Footer({ treatments }: { treatments: { name: string; slug: strin
                   </li>
                 ))}
               </ul>
+              <Link href="/treatments/" className="mt-3 inline-block font-semibold text-ivory underline decoration-ivory/30 underline-offset-4 hover:decoration-yellow">All treatments</Link>
             </div>
           )}
           <h2 className="font-display text-lg font-semibold">Visit or call</h2>
@@ -68,7 +69,10 @@ export function Footer({ treatments }: { treatments: { name: string; slug: strin
       </div>
       <div className="container-x flex flex-col gap-3 border-t border-ivory/15 py-6 t-small text-ivory/60 sm:flex-row sm:justify-between">
         <p>© {year} {business.name}. All rights reserved.</p>
-        <p>Information on this website is general and not a substitute for an in-person dental examination.</p>
+        <p className="max-w-xl sm:text-right">
+          Information on this website is general and not a substitute for an in-person dental examination. Photographs are
+          representative stock images, not of the clinic, unless stated.
+        </p>
       </div>
     </footer>
   );

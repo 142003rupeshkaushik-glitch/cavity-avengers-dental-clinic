@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, MessageCircle } from "lucide-react";
+import { CalendarClock, Check, IndianRupee, MessageCircle, Phone, Tag } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { TreatmentArt } from "@/components/illustrations/TreatmentArt";
@@ -11,8 +12,8 @@ import { ButtonLink } from "@/components/ui/Button";
 import { DraftBanner } from "@/components/ui/DraftBanner";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { RevealFrame } from "@/components/ui/Reveal";
-import { getTreatment, isVisible, treatments } from "@/config/treatments";
-import { links } from "@/config/business";
+import { categories, getTreatment, isVisible, treatments } from "@/config/treatments";
+import { business, links } from "@/config/business";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { faqSchema, treatmentSchema } from "@/lib/seo/schema";
 
@@ -54,7 +55,21 @@ export default async function TreatmentPage({ params }: Props) {
         lead={t.intro}
         visual={
           <RevealFrame>
-            <div className="shield aspect-square"><TreatmentArt variant={t.art} className="size-full" /></div>
+            <div className="shield relative aspect-[4/4.2] bg-pale-cyan">
+              {t.image ? (
+                <Image
+                  src={t.image.src}
+                  alt={t.image.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                  style={t.image.position ? { objectPosition: t.image.position } : undefined}
+                />
+              ) : (
+                <TreatmentArt variant={t.art} className="size-full" />
+              )}
+            </div>
           </RevealFrame>
         }
       >
@@ -97,6 +112,36 @@ export default async function TreatmentPage({ params }: Props) {
 
         <aside className="lg:col-span-5">
           <div className="sticky top-28 grid gap-6">
+            <div className="rounded-[var(--radius-panel)] bg-charcoal p-8 text-ivory on-dark">
+              <h2 className="t-h3">At a glance</h2>
+              <dl className="mt-6 grid gap-5">
+                <div className="flex gap-4">
+                  <dt><Tag aria-hidden="true" className="mt-0.5 size-5 text-cyan" /><span className="sr-only">Category</span></dt>
+                  <dd>
+                    <Link href={`/treatments/#${t.category}`} className="underline decoration-ivory/30 underline-offset-4 hover:decoration-yellow">
+                      {categories.find((c) => c.id === t.category)?.name}
+                    </Link>
+                  </dd>
+                </div>
+                <div className="flex gap-4">
+                  <dt><CalendarClock aria-hidden="true" className="mt-0.5 size-5 text-cyan" /><span className="sr-only">Typical visits</span></dt>
+                  <dd>{t.visits}</dd>
+                </div>
+                <div className="flex gap-4">
+                  <dt><IndianRupee aria-hidden="true" className="mt-0.5 size-5 text-cyan" /><span className="sr-only">Cost</span></dt>
+                  <dd>
+                    <p>The cost depends on your case. It usually varies with:</p>
+                    <ul className="mt-2 grid gap-1.5 text-ivory/80">
+                      {t.costFactors.map((c) => <li key={c} className="flex gap-2"><span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-yellow" />{c}</li>)}
+                    </ul>
+                    <p className="mt-3 text-ivory/80">The dentist will give you a clear estimate after examining you.</p>
+                  </dd>
+                </div>
+              </dl>
+              <a href={links.tel} className="mt-7 inline-flex items-center gap-2 rounded-full bg-yellow px-5 py-3 font-semibold text-charcoal hover:bg-yellow-deep">
+                <Phone aria-hidden="true" className="size-4" /> Ask the clinic: {business.phone.display}
+              </a>
+            </div>
             <div className="rounded-[var(--radius-panel)] bg-white p-8">
               <h2 className="t-h3">Aftercare basics</h2>
               <ul className="mt-5 grid gap-3 text-charcoal-soft">
@@ -106,7 +151,8 @@ export default async function TreatmentPage({ params }: Props) {
             <div className="rounded-[var(--radius-panel)] bg-pale-cyan p-8">
               <p className="t-small text-charcoal-soft">
                 This page is general information, not a diagnosis. Results and suitability differ from person to person
-                and can only be assessed in an examination.
+                and can only be assessed in an examination. Please confirm availability of this treatment with the clinic
+                when you enquire. Photographs are representative.
               </p>
             </div>
           </div>

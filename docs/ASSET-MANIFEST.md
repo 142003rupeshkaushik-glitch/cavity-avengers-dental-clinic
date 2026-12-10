@@ -1,8 +1,36 @@
 # Asset manifest
 
-Every visual on the site is listed here with its source and licence. **No photographs are used yet.**
+Every visual on the site is listed here with its source and licence.
 
-No photographs of this clinic could be verified as clinic-owned. Google Maps photos can't be reused without permission, and a stock photo would be easy to mistake for the real clinic. So the site uses original vector illustrations made for this project, and each photo slot falls back to one until the clinic supplies real photographs.
+**Photographs.** No photographs of this clinic could be verified as clinic-owned (Google Maps photos can't be reused without permission). At the site owner's request the site now uses licensed stock photography for the hero, the About section and each treatment. These photos are **representative**: they do not show the clinic, its staff or its patients. The footer and every treatment page say so, and none appear in the clinic gallery. Replace them with the clinic's own photographs when available; the gallery stays reserved for genuine clinic photos.
+
+Both licences allow free commercial use and modification without attribution. They don't allow reselling unaltered copies or implying that the people shown endorse the business. Downloaded 10 December 2026, resized to max. 1600px and converted to WebP.
+
+## Stock photographs
+
+| File | Source | Original URL | Licence | Used in | Alt text |
+|---|---|---|---|---|---|
+| `public/images/stock/hero-dentist-patient.webp` | Pexels photo 3845810 | https://www.pexels.com/photo/3845810/ | Pexels License | Home About section | Dentist chatting with a smiling patient in the dental chair |
+| `public/images/stock/about-consultation.webp` | Pexels photo 3845757 | https://www.pexels.com/photo/3845757/ | Pexels License | Homepage hero (LCP image) | Dentist laughing with a patient while explaining a treatment |
+| `public/images/stock/dental-checkup.webp` | Pexels photo 3845653 | https://www.pexels.com/photo/3845653/ | Pexels License | Treatment: dental-checkup | Dentist examining a smiling patient who holds a hand mirror |
+| `public/images/stock/teeth-cleaning.webp` | Pexels photo 6627528 | https://www.pexels.com/photo/6627528/ | Pexels License | Treatment: teeth-cleaning | Dentist examining a patient’s teeth with a mirror and probe |
+| `public/images/stock/tooth-fillings.webp` | Pexels photo 6529110 | https://www.pexels.com/photo/6529110/ | Pexels License | Treatment: tooth-fillings | Dental curing light being used on a patient’s teeth |
+| `public/images/stock/root-canal-treatment.webp` | Pexels photo 4687360 | https://www.pexels.com/photo/4687360/ | Pexels License | Treatment: root-canal-treatment | Dentist using a dental microscope while treating a patient |
+| `public/images/stock/dental-crowns.webp` | Pexels photo 5355918 | https://www.pexels.com/photo/5355918/ | Pexels License | Treatment: dental-crowns | Dental instruments, safety glasses and a tooth shade guide on a clinic tray |
+| `public/images/stock/dental-bridges.webp` | Unsplash photo 1593022356769-11f762e25ed9 | https://images.unsplash.com/photo-1593022356769-11f762e25ed9 | Unsplash License | Treatment: dental-bridges | Dental models showing an implant-supported crown and a row of replacement teeth |
+| `public/images/stock/dentures.webp` | Pexels photo 6529112 | https://www.pexels.com/photo/6529112/ | Pexels License | Treatment: dentures | Dentist holding a dental model of a full set of teeth |
+| `public/images/stock/dental-implants.webp` | Pexels photo 6502343 | https://www.pexels.com/photo/6502343/ | Pexels License | Treatment: dental-implants | Model of a dental implant supporting a crown, next to natural teeth |
+| `public/images/stock/teeth-whitening.webp` | Pexels photo 3845548 | https://www.pexels.com/photo/3845548/ | Pexels License | Treatment: teeth-whitening | Dentist holding a tooth shade guide next to a smiling patient’s teeth |
+| `public/images/stock/veneers.webp` | Pexels photo 6627562 | https://www.pexels.com/photo/6627562/ | Pexels License | Treatment: veneers | Dentist matching a tooth shade guide to a patient’s smile |
+| `public/images/stock/cosmetic-dentistry.webp` | Pexels photo 3845744 | https://www.pexels.com/photo/3845744/ | Pexels License | Treatment: cosmetic-dentistry | Smiling patient in a dental chair looking at her teeth in a hand mirror |
+| `public/images/stock/braces-and-aligners.webp` | Unsplash photo 1609840114035-3c981b782dfe | https://images.unsplash.com/photo-1609840114035-3c981b782dfe | Unsplash License | Treatment: braces-and-aligners | Person fitting a clear aligner over their teeth |
+| `public/images/stock/gum-treatment.webp` | Pexels photo 6627573 | https://www.pexels.com/photo/6627573/ | Pexels License | Treatment: gum-treatment | Dentist checking a patient’s gums with a dental probe |
+| `public/images/stock/tooth-extraction.webp` | Pexels photo 6812530 | https://www.pexels.com/photo/6812530/ | Pexels License | Treatment: tooth-extraction | Dentist treating a patient lying back in the dental chair |
+| `public/images/stock/wisdom-tooth-removal.webp` | Unsplash photo 1588776814546-1ffcf47267a5 | https://images.unsplash.com/photo-1588776814546-1ffcf47267a5 | Unsplash License | Treatment: wisdom-tooth-removal | Dentist studying dental X-rays on a light box |
+| `public/images/stock/pediatric-dentistry.webp` | Unsplash photo 1607613009820-a29f7bb81c04 | https://images.unsplash.com/photo-1607613009820-a29f7bb81c04 | Unsplash License | Treatment: pediatric-dentistry | Bamboo toothbrushes in a glass jar |
+| `public/images/stock/book-consultation.webp` | Pexels photo 6812518 | https://www.pexels.com/photo/6812518/ | Pexels License | Spare (not currently used) | Dentist and patient reviewing teeth on a monitor |
+
+Pexels licence: https://www.pexels.com/license/ · Unsplash licence: https://unsplash.com/license
 
 ## Current assets
 
@@ -10,9 +38,8 @@ No photographs of this clinic could be verified as clinic-owned. Google Maps pho
 |---|---|---|---|---|
 | `src/components/brand/paths.ts`, `Logo.tsx` | Original shield-and-tooth mark, created for this project | Owned by the client on handover | Header, footer, 404, CTA watermark | Decorative (`aria-hidden`); the logo link is labelled "Cavity Avengers Dental Clinic, home" |
 | `src/app/icon.svg` | Same mark | Same | Favicon, manifest, `logo` in schema | n/a |
-| `src/components/brand/HeroCrest.tsx` | Original animated illustration | Same | Homepage hero | Decorative (`aria-hidden`) |
-| `src/components/illustrations/TreatmentArt.tsx` (9 variants) | Original illustrations | Same | Treatment cards and pages | Decorative; card text names the treatment |
-| `src/components/illustrations/NeighbourhoodArt.tsx` | Original abstract neighbourhood graphic (not a map, not to scale) | Same | Home "About" section, About page, empty gallery | Decorative |
+| `src/components/illustrations/TreatmentArt.tsx` (9 variants) | Original illustrations | Same | Fallback for any treatment without a photo | Decorative; card text names the treatment |
+| `src/components/illustrations/NeighbourhoodArt.tsx` | Original abstract neighbourhood graphic (not a map, not to scale) | Same | About page, empty gallery | Decorative |
 | `src/app/opengraph-image.tsx` | Generated at build from brand tokens | Same | Social sharing preview | "Cavity Avengers Dental Clinic, Mohan Garden, Uttam Nagar, Delhi" |
 | Fonts: Outfit, DM Sans | Google Fonts, self-hosted by `next/font` | SIL Open Font License 1.1 | All text | n/a |
 | Icons: Lucide | lucide-react | ISC licence | UI icons | Decorative; buttons have text labels |

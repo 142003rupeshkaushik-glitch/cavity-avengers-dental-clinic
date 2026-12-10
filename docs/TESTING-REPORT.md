@@ -39,3 +39,13 @@ Tested on 10 December 2026 against production builds (`next build && next start`
 - **A real Supabase project and Resend email**: no credentials were available. The handler was tested against a local mock of Supabase's REST API and the SQL against real PostgreSQL, but the email send path has not run. Test once with real keys (see DEPLOYMENT.md §5).
 - **Google Maps embed, WhatsApp and Google review links**: these hosts are blocked from the build environment. The URLs are generated correctly (verified in the HTML and the intercepted WhatsApp URL), but the map tiles were not seen rendering.
 - **Real phones and Safari/Firefox**: only Chromium was used. `tel:` links are standard but were not tapped on a device.
+
+## Update: 16 treatments and photography (10 December 2026)
+
+Re-tested on the launch-mode production build after adding 7 treatments, category grouping, a mega-menu and stock photography:
+
+- Responsive sweep: 26 pages (including all 16 treatment pages) × 7 widths. No overflow, one H1 each, no console errors.
+- axe WCAG 2.1 A/AA: 0 violations.
+- Form: `?treatment=veneers` preselects, 19 options, and the WhatsApp fallback carries the new treatment names.
+- Sitemap: 23 URLs (7 core pages + 16 treatments).
+- Lighthouse (mobile): `/` 91/100/100/100 (LCP 3.0 s, now the hero photo), `/treatments/` 96/100/100/100, `/treatments/dental-implants/` 93/100/100/100. CLS 0 throughout.
