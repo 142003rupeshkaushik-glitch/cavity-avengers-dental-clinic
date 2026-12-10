@@ -1,0 +1,31 @@
+# Pending integration checklist
+
+Each item says where the change goes. Most are a single edit in `src/config/`.
+
+## Business information (from the clinic)
+
+- [ ] Confirm the treatments offered → set `status: "published"` per treatment in `src/config/treatments.ts`. The pages, navigation, footer, form options, sitemap and Service schema update automatically.
+- [ ] Doctor details and photo → `business.doctor` in `src/config/business.ts`, photo in `public/images/doctor/`.
+- [ ] Opening hours → `business.openingHours` (this also adds `openingHoursSpecification` to the schema).
+- [ ] Google Business Profile link → `business.googleMapsUrl` (powers the map, the "Open in Google Maps" link and the review links).
+- [ ] Current Google rating → `business.googleRating` with `checkedOn` date. Keep it up to date or set it back to `null`.
+- [ ] Public email (optional) → `business.email`.
+- [ ] Official social profiles → `business.social`.
+- [ ] Clinic photographs with permission → `src/config/gallery.ts` and `docs/ASSET-MANIFEST.md`.
+- [ ] Owner approval of all page copy, including the general treatment information.
+
+## Integrations
+
+- [ ] Supabase project + run `supabase/schema.sql` → `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`.
+- [ ] Resend + verified sending domain → `RESEND_API_KEY`, `EMAIL_FROM`, `CLINIC_NOTIFICATION_EMAIL` (the clinic's confirmed address).
+- [ ] Domain → `NEXT_PUBLIC_SITE_URL`, then redeploy.
+- [ ] Search Console → `GOOGLE_SITE_VERIFICATION`, then submit the sitemap.
+- [ ] Add the website to the Google Business Profile.
+- [ ] Send one live test enquiry and confirm the row and the email arrive.
+
+## Optional improvements
+
+- [ ] Stronger spam protection if abuse appears: Cloudflare Turnstile or Vercel Firewall rate limits. The built-in limiter is per server instance.
+- [ ] A Hindi version of key pages.
+- [ ] Dashboard access in Supabase for clinic staff (Organization → Members).
+- [ ] Analytics with a consent-respecting tool (e.g. Vercel Analytics). Update the privacy policy if added.

@@ -1,0 +1,34 @@
+/*
+ * Cavity Avengers — central theme.
+ * Change a colour here and it updates everywhere (Tailwind utilities such as
+ * bg-ivory / text-charcoal are generated from these tokens).
+ */
+@theme {
+  /* Core palette (from the brand brief) */
+  --color-ivory: #f0efe0;          /* primary — page background */
+  --color-yellow: #fff83f;         /* secondary — appointment CTAs */
+  --color-cyan: #83d7ea;           /* accent — treatments, graphics */
+  --color-white: #ffffff;
+  --color-pale-cyan: #d9f0f3;
+  --color-aqua: #b6e7ee;
+  --color-charcoal: #252b2d;
+  --color-muted: #686d6d;
+
+  /* Derived shades */
+  --color-ivory-deep: #e5e3cc;     /* panels on ivory */
+  --color-ivory-line: #d6d3b8;     /* hairlines on ivory */
+  --color-yellow-deep: #ece41c;    /* CTA hover */
+  --color-cyan-deep: #4fb6cd;      /* graphics on pale cyan */
+  --color-cyan-ink: #1f6676;       /* small cyan-family text, AA on white/ivory */
+  --color-charcoal-soft: #3a4245;
+
+  /* Type */
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii — hierarchy, not one value everywhere */
+  --radius-chip: 0.625rem;
+  --radius-panel: 1.75rem;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
