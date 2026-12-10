@@ -7,7 +7,7 @@ Each item says where the change goes. Most are a single edit in `src/config/`.
 - [ ] **Confirm the 16 published treatments with the clinic.** For any it does not offer, set `status: "draft"` in `src/config/treatments.ts`; the page, menu entries, form option, sitemap entry and Service schema disappear automatically.
 - [ ] Replace the representative stock photos with the clinic's own photographs where possible (`image` per treatment, `HeroVisual.tsx`, homepage About section).
 - [x] Doctor details and photo → `business.doctor` in `src/config/business.ts` (Dr. Ajit Singh, from his profile card).
-- [ ] Dr. Ajit Singh: Dental Council registration number and years of experience (fields `registration`, `experience`; shown automatically once filled), and the original high-resolution portrait.
+- [ ] Dr. Ajit Singh: Dental Council registration number and years of experience (fields `registration`, `experience`; shown automatically once filled) (HD portrait received and in use).
 - [ ] Confirm permission for the treatment photo (appears to be from Google Maps) and the licence for the hero photo (appears to be stock). See `docs/ASSET-MANIFEST.md`.
 - [ ] Opening hours → `business.openingHours` (this also adds `openingHoursSpecification` to the schema).
 - [ ] Google Business Profile link → `business.googleMapsUrl` (powers the map, the "Open in Google Maps" link and the review links).
